@@ -20,6 +20,9 @@ I develop projects in **reviewable layers**. Each layer lands on its own branch 
 ## Selected work
 
 - **[go-rest-api](/projects/go-rest-api)** — a production-shaped Go REST API built through 12 learning layers, from a 200-line `net/http` skeleton to a hardened, observable, Kubernetes-deployed service.
+- **[local-websearch-mcp](/projects/local-websearch-mcp)** — an offline-first MCP server giving AI assistants keyless web search and clean content fetching, fully on-device.
+- **[llm-terminal](/projects/llm-terminal)** — a Textual TUI + CLI + REST API for discovering, scoring and downloading local LLM models across five registries, with hardware-aware scoring.
+- **[winscp-filezilla-migrator](/projects/winscp-filezilla-migrator)** — a pure-Go native desktop app (Gio) migrating WinSCP sessions to FileZilla, shipped as single binaries per platform.
 - **Node.js event systems** — Kafka and RabbitMQ order-processing references covering producers, consumers, retries and dead-letter flows.
 - **Laravel platforms** — API-first applications with multi-tenancy, sharding strategies and health monitoring tooling.
 

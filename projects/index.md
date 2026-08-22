@@ -1,6 +1,6 @@
 # Projects
 
-A selection of repositories that show how I build — each one developed layer by layer, with its design decisions kept inspectable in branch and PR history.
+A selection of repositories that show how I build — each one developed layer by layer or shipped as a complete tool, with design decisions kept inspectable in branch and PR history.
 
 ## Featured
 
@@ -8,17 +8,52 @@ A selection of repositories that show how I build — each one developed layer b
 
 **Go · PostgreSQL · Redis · Kafka · Kubernetes**
 
-A production-shaped REST API built through 12 learning layers. It starts as a 200-line `net/http` skeleton and grows into a backend with JWT auth, Redis-backed caching, rate limiting, idempotency keys, background jobs, a transactional outbox, Prometheus metrics, CI/CD and Kubernetes manifests.
+A production-shaped REST API built through 12 learning layers — JWT auth, Redis-backed caching, rate limiting, idempotency keys, background jobs, a transactional outbox, Prometheus metrics, CI/CD and Kubernetes delivery.
 
 [Read the case study →](/projects/go-rest-api)
 
-## Other work
+## Tools
 
-| Project | Stack | Status |
+Shipped, installable applications.
+
+### [local-websearch-mcp](/projects/local-websearch-mcp)
+
+**TypeScript · MCP · Playwright · SQLite-vec**
+
+Offline-first MCP server for web search and content fetching — no API keys, local models for intent classification and re-ranking, SSRF protection and a semantic cache.
+
+[Case study →](/projects/local-websearch-mcp)
+
+### [llm-terminal](/projects/llm-terminal)
+
+**Python · Textual TUI · REST API**
+
+AI Model Explorer: discover, score, compare and download local LLM models across Ollama, Hugging Face, LM Studio, Docker Model Runner and MLX — hardware-aware scoring included. 370+ tests.
+
+[Case study →](/projects/llm-terminal)
+
+### [winscp-filezilla-migrator](/projects/winscp-filezilla-migrator)
+
+**Go · Gio GUI · Cobra CLI**
+
+Cross-platform native desktop app that migrates WinSCP sessions to FileZilla — password decryption, folder hierarchy preserved, single binary per platform via GoReleaser.
+
+[Case study →](/projects/winscp-filezilla-migrator)
+
+## Guides & resources
+
+| Resource | What it covers | Link |
 | --- | --- | --- |
-| Node.js Kafka reference system | Node.js, Kafka, PostgreSQL | Private — reference implementation |
-| Node.js RabbitMQ order system | Node.js, RabbitMQ | Private — reference implementation |
-| E-commerce platform | Full-stack | Private — commercial work |
-| Laravel API-first toolkit & workflows | PHP, Laravel, AI tooling | Private / public utilities |
+| **tdd-project** | Practical guide to TDD, BDD, ATDD and DDD with a full applied case study | [Repo](https://github.com/kefyusuf/tdd-project) · [Live docs](https://kefyusuf.github.io/tdd-project) |
+| **software-patterns-playbook** | Real-world software patterns with runnable Go and TypeScript examples | [Repo](https://github.com/kefyusuf/software-patterns-playbook) |
 
-Public repositories are available at [github.com/kefyusuf](https://github.com/kefyusuf?tab=repositories).
+## Private work
+
+| Project | Stack |
+| --- | --- |
+| E-commerce platform | Full-stack, commercial |
+| Node.js Kafka reference system | Node.js, Kafka, PostgreSQL |
+| Node.js RabbitMQ order system | Node.js, RabbitMQ |
+| Laravel API-first platforms | PHP, Laravel |
+
+All public repositories: [github.com/kefyusuf](https://github.com/kefyusuf?tab=repositories).

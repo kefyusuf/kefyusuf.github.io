@@ -5,7 +5,18 @@ export default defineConfig({
   title: 'Kef Yusuf',
   description:
     'Backend engineer building production-shaped systems in Go, Node.js and Laravel — with real auth, observability and delivery pipelines.',
-  head: [['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }]],
+  head: [
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
+    ['meta', { property: 'og:type', content: 'website' }],
+    ['meta', { property: 'og:title', content: 'Kef Yusuf — Backend Engineer' }],
+    ['meta', { property: 'og:description', content: 'Production-shaped Go, Node.js and Laravel systems with real auth, observability and delivery pipelines.' }],
+    ['meta', { property: 'og:url', content: 'https://kefyusuf.github.io/' }],
+    ['meta', { property: 'og:image', content: 'https://kefyusuf.github.io/og.png' }],
+    ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
+    ['meta', { name: 'twitter:title', content: 'Kef Yusuf — Backend Engineer' }],
+    ['meta', { name: 'twitter:description', content: 'Production-shaped Go, Node.js and Laravel systems with real auth, observability and delivery pipelines.' }],
+    ['meta', { name: 'twitter:image', content: 'https://kefyusuf.github.io/og.png' }]
+  ],
   themeConfig: {
     nav: [
       { text: 'Home', link: '/' },
@@ -18,7 +29,10 @@ export default defineConfig({
           text: 'Projects',
           items: [
             { text: 'Overview', link: '/projects/' },
-            { text: 'go-rest-api', link: '/projects/go-rest-api' }
+            { text: 'go-rest-api', link: '/projects/go-rest-api' },
+            { text: 'local-websearch-mcp', link: '/projects/local-websearch-mcp' },
+            { text: 'llm-terminal', link: '/projects/llm-terminal' },
+            { text: 'winscp-filezilla-migrator', link: '/projects/winscp-filezilla-migrator' }
           ]
         }
       ]
