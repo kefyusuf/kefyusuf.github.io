@@ -21,7 +21,8 @@ export default defineConfig({
     nav: [
       { text: 'Home', link: '/' },
       { text: 'About', link: '/about' },
-      { text: 'Projects', link: '/projects/' }
+      { text: 'Projects', link: '/projects/' },
+      { text: 'Notes', link: '/blog/' }
     ],
     sidebar: {
       '/projects/': [
@@ -33,6 +34,16 @@ export default defineConfig({
             { text: 'local-websearch-mcp', link: '/projects/local-websearch-mcp' },
             { text: 'llm-terminal', link: '/projects/llm-terminal' },
             { text: 'winscp-filezilla-migrator', link: '/projects/winscp-filezilla-migrator' }
+          ]
+        }
+      ],
+      '/blog/': [
+        {
+          text: 'Notes',
+          items: [
+            { text: 'Overview', link: '/blog/' },
+            { text: 'Shipping an API in twelve reviewable layers', link: '/blog/twelve-layers' },
+            { text: 'From tag to traffic', link: '/blog/from-tag-to-traffic' }
           ]
         }
       ]
