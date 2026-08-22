@@ -10,6 +10,8 @@ A selection of repositories that show how I build — each one developed layer b
 
 A production-shaped REST API built through 12 learning layers — JWT auth, Redis-backed caching, rate limiting, idempotency keys, background jobs, a transactional outbox, Prometheus metrics, CI/CD and Kubernetes delivery.
 
+**Live:** [go-rest-api-demo.onrender.com](https://go-rest-api-demo.onrender.com/swagger/index.html) (free tier — wakes on first request)
+
 [Read the case study →](/projects/go-rest-api)
 
 ## Tools

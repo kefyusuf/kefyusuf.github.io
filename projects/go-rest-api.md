@@ -8,8 +8,11 @@ outline: [2, 3]
 ![Go](https://img.shields.io/badge/Go-1.26-00ADD8?logo=go&logoColor=white)
 ![Image](https://img.shields.io/badge/image-GHCR-2088FF?logo=github&logoColor=white)
 ![Docs](https://img.shields.io/badge/docs-2%2C700%2B_lines-3F51B5)
+[![Live demo](https://img.shields.io/badge/demo-live%20on%20Render-46E3B7?logo=render&logoColor=white)](https://go-rest-api-demo.onrender.com/swagger/index.html)
 
 **Repository:** [github.com/kefyusuf/go-rest-api](https://github.com/kefyusuf/go-rest-api) · **Stack:** Go · PostgreSQL · Redis · Kafka · Kubernetes
+
+> **[Try it live →](https://go-rest-api-demo.onrender.com)** — open the [Swagger UI](https://go-rest-api-demo.onrender.com/swagger/index.html), register your own account and walk the auth flow end to end. Hosted on Render's free tier with a managed Postgres: if nobody has called it recently, the first request may take up to a minute while the instance wakes up.
 
 A production-shaped REST API built **incrementally through 12 learning layers**. The repository starts as a ~200-line `net/http` skeleton and grows, layer by layer, into a backend with JWT auth, Redis caching, rate limiting, idempotency keys, background jobs, a transactional outbox, Prometheus metrics, CI/CD and Kubernetes delivery.
 
@@ -105,6 +108,7 @@ docker pull ghcr.io/kefyusuf/go-rest-api/api:latest
 
 ## Explore further
 
+- **Live demo:** [go-rest-api-demo.onrender.com](https://go-rest-api-demo.onrender.com) · [Swagger UI](https://go-rest-api-demo.onrender.com/swagger/index.html)
 - **Repository:** [github.com/kefyusuf/go-rest-api](https://github.com/kefyusuf/go-rest-api)
 - **Layer branches:** browse [`layer/*`](https://github.com/kefyusuf/go-rest-api/branches/all) to read any stage in isolation
-- **Pull requests:** [#1 – #14](https://github.com/kefyusuf/go-rest-api/pulls?q=is%3Apr+is%3Aclosed) contain each layer's review and diff
+- **Pull requests:** [#1 – #26](https://github.com/kefyusuf/go-rest-api/pulls?q=is%3Apr+is%3Aclosed) contain each layer's review and diff
