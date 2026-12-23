@@ -4,17 +4,21 @@ outline: [2, 3]
 
 # local-websearch-mcp
 
+::: warning Archived
+Development moved to [search-memory-mcp](/projects/search-memory-mcp). Use that project today. This page describes the earlier version.
+:::
+
 ![TypeScript](https://img.shields.io/badge/TypeScript-Node.js-3178C6?logo=typescript&logoColor=white)
 ![MCP](https://img.shields.io/badge/protocol-MCP-8A2BE2)
 ![API keys](https://img.shields.io/badge/API_keys-none-success)
 
 **Repository:** [github.com/kefyusuf/local-websearch-mcp](https://github.com/kefyusuf/local-websearch-mcp)
 
-An offline-first **MCP server for web search and content fetching that requires no external API keys**. It gives MCP-capable LLM clients (Claude Desktop, Cursor, and friends) a web tool that runs entirely on the user's machine — with local models handling intent classification, optional cross-lingual query expansion, semantic re-ranking, and extractive deep-search answers.
+An offline-first **MCP server for web search and content fetching that requires no external API keys**. It gave MCP-capable LLM clients (Claude Desktop, Cursor, and friends) a web tool that runs on the user's machine — with local models handling intent classification, optional cross-lingual query expansion, semantic re-ranking, and extractive deep-search answers.
 
 ## The problem it solves
 
-Cloud-hosted search APIs mean API keys, quotas, per-call cost and data leaving the machine. For an AI assistant used locally, most queries don't need a hosted intelligence layer — they need a disciplined pipeline: search → fetch → clean → cache → rank. This server moves that pipeline on-device.
+Cloud-hosted search APIs mean API keys, quotas, per-call cost and data leaving the machine. For an AI assistant used locally, most queries don't need a hosted intelligence layer — they need a disciplined pipeline: search → fetch → clean → cache → rank. This server moves that pipeline on-device. Search queries still go to public search engines.
 
 ## How it works
 
@@ -36,7 +40,7 @@ Search providers are configurable with health tracking; when one degrades, traff
 - **SSRF protection** — `fetch_content` blocks localhost and private-network targets.
 - **Token-bucket rate limiting** on both search and fetch tools.
 
-Optional cross-lingual expansion runs through **local Transformers.js models** — no query text leaves the machine.
+Optional cross-lingual expansion runs through **local Transformers.js models**, so the expansion step sends nothing out.
 
 ## Tools surface
 
@@ -53,13 +57,4 @@ Optional cross-lingual expansion runs through **local Transformers.js models** �
 - Dependency audits enforced in CI (`npm audit --audit-level=moderate`).
 - Packaged as npm-installable server with Docker option.
 
-## Run it
-
-```bash
-npx local-websearch-mcp
-# or from source
-git clone https://github.com/kefyusuf/local-websearch-mcp.git
-cd local-websearch-mcp && npm install && npm run build
-```
-
-Then register it in your MCP client config and give your assistant a private, keyless web.
+*Archived in October 2026. Last reviewed on 23 December 2026.*

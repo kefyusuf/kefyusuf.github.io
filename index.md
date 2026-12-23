@@ -21,17 +21,17 @@ features:
     linkText: RetailOps AI case study
   - icon: 🐹
     title: Go Services
-    details: A production-shaped REST API built in 12 reviewable layers — JWT auth, Redis caching, rate limiting, idempotency, background jobs, event outbox and Kubernetes delivery.
+    details: A REST API built in 15 reviewable layers — JWT auth, Redis caching, rate limiting, idempotency, background jobs, an event outbox and Kubernetes manifests.
     link: /projects/go-rest-api
     linkText: go-rest-api case study
   - icon: 🤖
     title: AI & MCP Tooling
-    details: An offline-first MCP server with keyless web search, and a terminal workspace for scoring local LLM models across five registries.
-    link: /projects/local-websearch-mcp
+    details: An MCP server with keyless web search and local memory, and a terminal workspace for scoring local LLM models across five registries.
+    link: /projects/search-memory-mcp
     linkText: explore the tools
   - icon: 🖥️
     title: Native Desktop in Go
-    details: A pure-Go Gio desktop app — no Electron, no CGO — migrating WinSCP sessions to FileZilla as single binaries per platform.
+    details: A Go desktop app built with Gio instead of Electron. It moves saved WinSCP sessions to FileZilla.
     link: /projects/winscp-filezilla-migrator
     linkText: see how it works
 ---

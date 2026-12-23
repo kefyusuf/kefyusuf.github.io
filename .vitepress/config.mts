@@ -32,9 +32,10 @@ export default defineConfig({
             { text: 'Overview', link: '/projects/' },
             { text: 'RetailOps AI', link: '/projects/retailops' },
             { text: 'go-rest-api', link: '/projects/go-rest-api' },
-            { text: 'local-websearch-mcp', link: '/projects/local-websearch-mcp' },
+            { text: 'search-memory-mcp', link: '/projects/search-memory-mcp' },
             { text: 'llm-terminal', link: '/projects/llm-terminal' },
-            { text: 'winscp-filezilla-migrator', link: '/projects/winscp-filezilla-migrator' }
+            { text: 'winscp-filezilla-migrator', link: '/projects/winscp-filezilla-migrator' },
+            { text: 'local-websearch-mcp (archived)', link: '/projects/local-websearch-mcp' }
           ]
         }
       ],

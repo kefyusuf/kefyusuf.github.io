@@ -16,9 +16,7 @@ An agent system that suggests stock transfers between stores and writes to the E
 
 **Go · PostgreSQL · Redis · Kafka · Kubernetes**
 
-A production-shaped REST API built through 12 learning layers — JWT auth, Redis-backed caching, rate limiting, idempotency keys, background jobs, a transactional outbox, Prometheus metrics, CI/CD and Kubernetes delivery.
-
-**Live:** [go-rest-api-demo.onrender.com](https://go-rest-api-demo.onrender.com/swagger/index.html) (free tier — wakes on first request)
+A REST API built through 15 layers — JWT auth, Redis-backed caching, rate limiting, idempotency keys, background jobs, an event outbox, Prometheus metrics, CI/CD and Kubernetes manifests.
 
 [Read the case study →](/projects/go-rest-api)
 
@@ -26,19 +24,19 @@ A production-shaped REST API built through 12 learning layers — JWT auth, Redi
 
 Shipped, installable applications.
 
-### [local-websearch-mcp](/projects/local-websearch-mcp)
+### [search-memory-mcp](/projects/search-memory-mcp)
 
-**TypeScript · MCP · Playwright · SQLite-vec**
+**TypeScript · MCP · SQLite · Playwright**
 
-Offline-first MCP server for web search and content fetching — no API keys, local models for intent classification and re-ranking, SSRF protection and a semantic cache.
+MCP server for web search, page reading, a local knowledge base and memory. No API key is required. It replaces the archived [local-websearch-mcp](/projects/local-websearch-mcp).
 
-[Case study →](/projects/local-websearch-mcp)
+[Case study →](/projects/search-memory-mcp)
 
 ### [llm-terminal](/projects/llm-terminal)
 
 **Python · Textual TUI · REST API**
 
-AI Model Explorer: discover, score, compare and download local LLM models across Ollama, Hugging Face, LM Studio, Docker Model Runner and MLX — hardware-aware scoring included. 370+ tests.
+AI Model Explorer: discover, score, compare and download local LLM models across Ollama, Hugging Face, LM Studio, Docker Model Runner and MLX — with hardware-aware score estimates.
 
 [Case study →](/projects/llm-terminal)
 
@@ -46,7 +44,7 @@ AI Model Explorer: discover, score, compare and download local LLM models across
 
 **Go · Gio GUI · Cobra CLI**
 
-Cross-platform native desktop app that migrates WinSCP sessions to FileZilla — password decryption, folder hierarchy preserved, single binary per platform via GoReleaser.
+Native desktop app and CLI that migrates WinSCP sessions to FileZilla — password decryption, folder hierarchy preserved, released for Windows, Linux and macOS (macOS: CLI and web only).
 
 [Case study →](/projects/winscp-filezilla-migrator)
 

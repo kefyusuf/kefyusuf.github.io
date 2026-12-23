@@ -2,6 +2,10 @@
 
 *go-rest-api · release engineering · ~5 min read*
 
+::: info Update, December 2026
+This post describes the setup of August 2026. The Render demo, its blueprint and the scheduled ping were [removed in September 2026](https://github.com/kefyusuf/go-rest-api/commit/2bfb41a9). The API now runs locally with Docker.
+:::
+
 A repository with CI badges tells you the code is tested. It does not tell you anyone ever shipped it. To close that loop for [go-rest-api](/projects/go-rest-api), I cut the first release and put a live instance behind it — here is the whole path, which costs exactly zero dollars.
 
 ## Tag → image
@@ -20,7 +24,7 @@ Two details worth knowing:
 
 ## Blueprint → instance
 
-Rather than pointing Render at the Dockerfile, the demo deploys **from the published image** via a committed [render.yaml](https://github.com/kefyusuf/go-rest-api/blob/main/render.yaml):
+Rather than pointing Render at the Dockerfile, the demo deploys **from the published image** via a committed [render.yaml](https://github.com/kefyusuf/go-rest-api/blob/ff76d510/render.yaml):
 
 ```yaml
 services:
@@ -67,5 +71,4 @@ Render's free tier sleeps after fifteen idle minutes; the first visitor pays a c
 
 Release pipeline exercised, image published publicly, blueprint committed so anyone can redeploy their own instance, demo smoke-tested, monitoring wired. Bill: $0.
 
-- Live demo: [go-rest-api-demo.onrender.com](https://go-rest-api-demo.onrender.com/swagger/index.html)
 - Case study: [/projects/go-rest-api](/projects/go-rest-api)
