@@ -14,6 +14,11 @@ hero:
       link: https://github.com/kefyusuf
 
 features:
+  - icon: 🏬
+    title: Agents with Limits
+    details: An agent system that suggests stock transfers between stores. Code calculates the numbers, and a manager approves every write to the simulated ERP.
+    link: /projects/retailops
+    linkText: RetailOps AI case study
   - icon: 🐹
     title: Go Services
     details: A production-shaped REST API built in 12 reviewable layers — JWT auth, Redis caching, rate limiting, idempotency, background jobs, event outbox and Kubernetes delivery.
@@ -29,9 +34,4 @@ features:
     details: A pure-Go Gio desktop app — no Electron, no CGO — migrating WinSCP sessions to FileZilla as single binaries per platform.
     link: /projects/winscp-filezilla-migrator
     linkText: see how it works
-  - icon: 🔁
-    title: Layered by Design
-    details: Every project grows one layer at a time — each branch, pull request and design decision stays inspectable as an audit trail.
-    link: /projects/
-    linkText: all projects
 ---
