@@ -4,8 +4,8 @@ outline: [2, 3]
 
 # winscp-filezilla-migrator
 
-![Go](https://img.shields.io/badge/Go-1.21%2B-00ADD8?logo=go&logoColor=white)
-![GUI](https://img.shields.io/badge/GUI-Gio%20(pure%20Go%2C%20no%20CGO)-00ADD8)
+![Go](https://img.shields.io/badge/Go-1.26-00ADD8?logo=go&logoColor=white)
+![GUI](https://img.shields.io/badge/GUI-Gio-00ADD8)
 ![Platforms](https://img.shields.io/badge/platforms-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey)
 
 **Repository:** [github.com/kefyusuf/winscp-filezilla-migrator](https://github.com/kefyusuf/winscp-filezilla-migrator)
@@ -14,7 +14,7 @@ A cross-platform **desktop application** that migrates saved FTP/SFTP server con
 
 ## Why Go + Gio
 
-Most "small desktop tool" stories reach for Electron. This one is **pure Go with Gio** — no CGO, no browser runtime, no 200 MB bundle. The result is a single native binary per platform (released via GoReleaser) that starts instantly and runs on Windows, Linux and macOS.
+Most "small desktop tool" stories reach for Electron. This one uses **Go with Gio** and has no browser runtime. GoReleaser builds one binary per platform. The Windows app and the CLI build without CGO; the Linux app needs it.
 
 ## How it works
 
@@ -59,4 +59,16 @@ winscp-filezilla-migrator-cli list --in "%APPDATA%\WinSCP.ini"
 
 ## Get it
 
-Prebuilt binaries are on the [releases page](https://github.com/kefyusuf/winscp-filezilla-migrator/releases), or build from source with `go build ./...`.
+| Platform | GUI | CLI and web |
+| --- | --- | --- |
+| Windows | amd64, arm64 | amd64, arm64 |
+| Linux | amd64 | amd64, arm64 |
+| macOS | build from source | amd64 |
+
+Prebuilt binaries are on the [releases page](https://github.com/kefyusuf/winscp-filezilla-migrator/releases). To build the GUI from source, run `go build .`.
+
+::: warning
+The export contains your passwords as base64, which is not encryption. Delete the file after you import it.
+:::
+
+*Last reviewed on 23 December 2026 against commit [`0e1812e`](https://github.com/kefyusuf/winscp-filezilla-migrator/tree/0e1812e) and release v1.0.0.*
