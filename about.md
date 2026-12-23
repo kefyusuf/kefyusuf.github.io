@@ -19,6 +19,7 @@ I develop projects in **reviewable layers**. Each layer lands on its own branch 
 
 ## Selected work
 
+- **[RetailOps AI](/projects/retailops)** — an agent system for stock transfers between stores, with manager approval, duplicate-safe ERP writes and measured quality gates. A local demo with synthetic data.
 - **[go-rest-api](/projects/go-rest-api)** — a production-shaped Go REST API built through 12 learning layers, from a 200-line `net/http` skeleton to a hardened, observable, Kubernetes-deployed service.
 - **[local-websearch-mcp](/projects/local-websearch-mcp)** — an offline-first MCP server giving AI assistants keyless web search and clean content fetching, fully on-device.
 - **[llm-terminal](/projects/llm-terminal)** — a Textual TUI + CLI + REST API for discovering, scoring and downloading local LLM models across five registries, with hardware-aware scoring.

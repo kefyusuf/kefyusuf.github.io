@@ -30,6 +30,7 @@ export default defineConfig({
           text: 'Projects',
           items: [
             { text: 'Overview', link: '/projects/' },
+            { text: 'RetailOps AI', link: '/projects/retailops' },
             { text: 'go-rest-api', link: '/projects/go-rest-api' },
             { text: 'local-websearch-mcp', link: '/projects/local-websearch-mcp' },
             { text: 'llm-terminal', link: '/projects/llm-terminal' },

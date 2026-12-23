@@ -4,6 +4,14 @@ A selection of repositories that show how I build — each one developed layer b
 
 ## Featured
 
+### [RetailOps AI](/projects/retailops)
+
+**Python · FastAPI · LangGraph · PostgreSQL · Vue 3**
+
+An agent system that suggests stock transfers between stores and writes to the ERP only after a manager approves. The model picks the route, code calculates the numbers. A local demo with synthetic data and a simulated ERP.
+
+[Read the case study →](/projects/retailops)
+
 ### [go-rest-api](/projects/go-rest-api)
 
 **Go · PostgreSQL · Redis · Kafka · Kubernetes**
