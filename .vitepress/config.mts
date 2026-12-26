@@ -4,7 +4,7 @@ export default defineConfig({
   lang: 'en-US',
   title: 'Kef Yusuf',
   description:
-    'Backend engineer building production-shaped systems in Go, Node.js and Laravel — with real auth, observability and delivery pipelines.',
+    'Backend engineer building systems in Go, Python, Node.js and Laravel, with tests, observability and clear limits.',
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
     ['meta', { property: 'og:type', content: 'website' }],

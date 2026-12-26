@@ -4,7 +4,7 @@ layout: home
 hero:
   name: Kef Yusuf
   text: Backend Engineer
-  tagline: I design and ship production-shaped APIs — Go, Node.js and Laravel systems with real auth, caching, observability and delivery pipelines.
+  tagline: I design and build backend systems in Go, Python, Node.js and Laravel, with tests, observability and clear limits.
   actions:
     - theme: brand
       text: View Projects
