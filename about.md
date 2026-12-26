@@ -10,7 +10,7 @@ I develop projects in **reviewable layers**. Each layer lands on its own branch 
 
 | Area | Technologies |
 | --- | --- |
-| Backend | Go, Node.js (TypeScript), PHP / Laravel |
+| Backend | Go, Python (FastAPI), Node.js (TypeScript), PHP / Laravel |
 | Data | PostgreSQL, Redis, Kafka, RabbitMQ |
 | Auth & Security | JWT, sessions, bcrypt, rate limiting, idempotency keys |
 | Observability | Prometheus, slog structured logging, health probes |
