@@ -52,8 +52,8 @@ Native desktop app and CLI that migrates WinSCP sessions to FileZilla — passwo
 
 | Resource | What it covers | Link |
 | --- | --- | --- |
-| **tdd-project** | Practical guide to TDD, BDD, ATDD and DDD with a full applied case study | [Repo](https://github.com/kefyusuf/tdd-project) · [Live docs](https://kefyusuf.github.io/tdd-project) |
-| **software-patterns-playbook** | Real-world software patterns with runnable Go and TypeScript examples | [Repo](https://github.com/kefyusuf/software-patterns-playbook) |
+| **tdd-project** | Practical guide to TDD, BDD, ATDD and DDD with a full applied case study | [Repo](link:tdd-project) · [Live docs](link:tdd-project-docs) |
+| **software-patterns-playbook** | Real-world software patterns with runnable Go and TypeScript examples | [Repo](link:software-patterns-playbook) |
 
 ## Private work
 
@@ -64,4 +64,4 @@ Native desktop app and CLI that migrates WinSCP sessions to FileZilla — passwo
 | Node.js RabbitMQ order system | Node.js, RabbitMQ |
 | Laravel API-first platforms | PHP, Laravel |
 
-All public repositories: [github.com/kefyusuf](https://github.com/kefyusuf?tab=repositories).
+All public repositories: [github.com/kefyusuf](link:github?tab=repositories).

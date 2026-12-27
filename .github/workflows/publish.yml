@@ -1,0 +1,174 @@
+# The one way to put a version live: check, build, deploy, look at the live site, go back if needed.
+# Called by deploy.yml and change-link.yml. The rules are in standards/deploy.md.
+name: publish
+
+on:
+  workflow_call:
+    inputs:
+      commit:
+        description: Full id of the commit to publish
+        required: true
+        type: string
+      change:
+        description: What changed, for the record
+        type: string
+        default: ''
+      drill:
+        description: Treat a good live check as failed, to prove that going back works
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      previous: ${{ steps.previous.outputs.commit }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: ${{ inputs.commit }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm test
+      - run: npm ci
+      - run: npm run build
+      - name: Choose the version to go back to
+        id: previous
+        env:
+          COMMIT: ${{ inputs.commit }}
+        run: |
+          commit="$(node tools/release.mjs previous --commit "$COMMIT")"
+          echo "commit=$commit" >> "$GITHUB_OUTPUT"
+      - name: Mark the build with its commit
+        env:
+          COMMIT: ${{ inputs.commit }}
+        run: node tools/release.mjs stamp --dist .vitepress/dist --commit "$COMMIT" --manifest manifest.json
+      - name: Report outside links that do not answer
+        run: node tools/links.mjs report .vitepress/dist
+      - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
+        with:
+          path: .vitepress/dist
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: manifest
+          path: manifest.json
+          if-no-files-found: error
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5
+
+  verify:
+    needs: [build, deploy]
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: ${{ inputs.commit }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: .nvmrc
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: manifest
+      - run: node tools/release.mjs verify --manifest manifest.json
+      - name: Drill
+        if: inputs.drill
+        run: |
+          echo "Drill: the live check passed and is now treated as failed."
+          exit 1
+
+  rollback:
+    needs: [build, deploy, verify]
+    if: always() && needs.build.result == 'success' && (needs.deploy.result != 'success' || needs.verify.result != 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: ${{ inputs.commit }}
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: ${{ needs.build.outputs.previous }}
+          path: previous
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: .nvmrc
+      - name: Build the last good version again from its locked packages
+        working-directory: previous
+        run: |
+          npm ci
+          npm run build
+      - env:
+          COMMIT: ${{ needs.build.outputs.previous }}
+        run: node tools/release.mjs stamp --dist previous/.vitepress/dist --commit "$COMMIT" --manifest manifest.json
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
+        with:
+          name: github-pages-previous
+          path: previous/.vitepress/dist
+      - id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5
+        with:
+          artifact_name: github-pages-previous
+      - run: node tools/release.mjs verify --manifest manifest.json
+
+  record:
+    needs: [build, deploy, verify, rollback]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: ${{ inputs.commit }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: .nvmrc
+      - name: Write the record and decide the result
+        env:
+          BUILD: ${{ needs.build.result }}
+          DEPLOY: ${{ needs.deploy.result }}
+          VERIFY: ${{ needs.verify.result }}
+          ROLLBACK: ${{ needs.rollback.result }}
+          DRILL: ${{ inputs.drill }}
+          COMMIT: ${{ inputs.commit }}
+          PREVIOUS: ${{ needs.build.outputs.previous }}
+          CHANGE: ${{ inputs.change }}
+        run: node tools/release.mjs record --out release-record.json
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: release-record
+          path: release-record.json
+          retention-days: 90

@@ -42,11 +42,11 @@ GET /users   → 200
 
 Anonymous. No token. The full user list — emails included. Every auth layer had guarded `/me` and the session routes, but the baseline CRUD endpoints predated them and were never wired behind the middleware. Twelve reviewed layers and the gap survived all of them, because each layer's diff was scoped to *its own* concern.
 
-That discovery became [layer fourteen](https://github.com/kefyusuf/go-rest-api/pull/30): all `/users` operations now require a valid access token (with a deliberate note on why ownership rules belong to a future roles layer). The fix took one evening. Finding it took a live demo.
+That discovery became [layer fourteen](link:go-rest-api/pull/30): all `/users` operations now require a valid access token (with a deliberate note on why ownership rules belong to a future roles layer). The fix took one evening. Finding it took a live demo.
 
 Which is the real argument for this whole structure: layers make regressions *attributable*, and shipping makes them *visible*. Neither alone would have caught it.
 
 ## Try it
 
-- Repository: [github.com/kefyusuf/go-rest-api](https://github.com/kefyusuf/go-rest-api)
+- Repository: [](link:go-rest-api)
 - Case study: [/projects/go-rest-api](/projects/go-rest-api)

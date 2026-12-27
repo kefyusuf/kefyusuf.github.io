@@ -6,10 +6,10 @@ description: An MCP server that gives AI assistants web search, page reading, a 
 
 # search-memory-mcp
 
-[![npm](https://img.shields.io/npm/v/search-memory-mcp)](https://www.npmjs.com/package/search-memory-mcp)
+[![npm](https://img.shields.io/npm/v/search-memory-mcp)](link:search-memory-mcp-npm)
 ![MCP](https://img.shields.io/badge/protocol-MCP-8A2BE2)
 
-**Repository:** [github.com/kefyusuf/search-memory-mcp](https://github.com/kefyusuf/search-memory-mcp) · **Stack:** TypeScript · MCP · SQLite · Playwright
+**Repository:** [](link:search-memory-mcp) · **Stack:** TypeScript · MCP · SQLite · Playwright
 
 An MCP server that lets an AI assistant search the web, read pages, and keep what it learned. It works with clients such as Claude Desktop and Cursor and needs no API key. It continues [local-websearch-mcp](/projects/local-websearch-mcp), which is archived.
 
@@ -66,4 +66,4 @@ Add this to the configuration of your MCP client. You need Node.js 20.9 to 25.
 }
 ```
 
-*Last reviewed on 23 December 2026 against version 1.2.0 and commit [`84c7873`](https://github.com/kefyusuf/search-memory-mcp/tree/84c7873).*
+*Last reviewed on 23 December 2026 against version 1.2.0 and commit [`84c7873`](link:search-memory-mcp/tree/84c7873).*

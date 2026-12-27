@@ -12,7 +12,7 @@ Development moved to [search-memory-mcp](/projects/search-memory-mcp). Use that 
 ![MCP](https://img.shields.io/badge/protocol-MCP-8A2BE2)
 ![API keys](https://img.shields.io/badge/API_keys-none-success)
 
-**Repository:** [github.com/kefyusuf/local-websearch-mcp](https://github.com/kefyusuf/local-websearch-mcp)
+**Repository:** [](link:local-websearch-mcp)
 
 An offline-first **MCP server for web search and content fetching that requires no external API keys**. It gave MCP-capable LLM clients (Claude Desktop, Cursor, and friends) a web tool that runs on the user's machine — with local models handling intent classification, optional cross-lingual query expansion, semantic re-ranking, and extractive deep-search answers.
 

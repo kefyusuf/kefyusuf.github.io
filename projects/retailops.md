@@ -6,10 +6,10 @@ description: An agent system that suggests stock transfers between stores and wr
 
 # RetailOps AI — Case Study
 
-[![CI](https://github.com/kefyusuf/retailops/actions/workflows/ci.yml/badge.svg)](https://github.com/kefyusuf/retailops/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/kefyusuf/retailops)](https://github.com/kefyusuf/retailops/releases/latest)
+[![CI](https://github.com/kefyusuf/retailops/actions/workflows/ci.yml/badge.svg)](link:retailops/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/kefyusuf/retailops)](link:retailops/releases/latest)
 
-**Repository:** [github.com/kefyusuf/retailops](https://github.com/kefyusuf/retailops) · **Stack:** Python · FastAPI · LangGraph · PostgreSQL · Vue 3
+**Repository:** [](link:retailops) · **Stack:** Python · FastAPI · LangGraph · PostgreSQL · Vue 3
 
 A store has two units of a product left, enough for half a day. Another store in the same region has a hundred. RetailOps AI finds the gap, suggests a transfer with the figures behind it, and sends the request to the ERP only after a manager approves it.
 
@@ -76,17 +76,17 @@ The two model-based steps failed for the same reason. Several documents state th
 
 The last figure has a limit. The authority map covers the same small set of documents and questions that the measurement uses, so it does not predict the result for a new set of policies.
 
-Records: [ranking](https://github.com/kefyusuf/retailops/blob/v0.4.0/planning/evidence-issue41-citation-2026-12-10.md), [judge](https://github.com/kefyusuf/retailops/blob/v0.4.0/planning/evidence-issue41-judge-2026-12-11.md), [reranker](https://github.com/kefyusuf/retailops/blob/v0.4.0/planning/evidence-issue41-crossencoder-2026-12-11.md), [authority](https://github.com/kefyusuf/retailops/blob/v0.4.0/planning/evidence-issue41-authority-2026-12-11.md).
+Records: [ranking](link:retailops/blob/v0.4.0/planning/evidence-issue41-citation-2026-12-10.md), [judge](link:retailops/blob/v0.4.0/planning/evidence-issue41-judge-2026-12-11.md), [reranker](link:retailops/blob/v0.4.0/planning/evidence-issue41-crossencoder-2026-12-11.md), [authority](link:retailops/blob/v0.4.0/planning/evidence-issue41-authority-2026-12-11.md).
 
 ## Measured results
 
 | What | Result for v0.4.0 |
 | --- | --- |
-| Quality gates with the fake provider | [10 of 10 pass](https://github.com/kefyusuf/retailops/blob/v0.4.0/evaluations/reports/2026-12-23-v0.4.0/report.md) |
-| Automated tests | [175 deterministic, 92 with a real PostgreSQL, 96 web unit, 9 in a browser](https://github.com/kefyusuf/retailops/blob/v0.4.0/planning/evidence-issue92-release-2026-12-23.md) |
-| Threats mapped to tests | [12](https://github.com/kefyusuf/retailops/blob/v0.4.0/docs/security/THREAT-TEST-MAP.md) |
+| Quality gates with the fake provider | [10 of 10 pass](link:retailops/blob/v0.4.0/evaluations/reports/2026-12-23-v0.4.0/report.md) |
+| Automated tests | [175 deterministic, 92 with a real PostgreSQL, 96 web unit, 9 in a browser](link:retailops/blob/v0.4.0/planning/evidence-issue92-release-2026-12-23.md) |
+| Threats mapped to tests | [12](link:retailops/blob/v0.4.0/docs/security/THREAT-TEST-MAP.md) |
 
-The gates show that routing, access rules and recovery behave as designed. They do not show how good a live model is. A local `qwen3:8b` completed [12 of 12 cases](https://github.com/kefyusuf/retailops/blob/v0.4.0/evaluations/reports/2026-12-10-local/report.md) once, which is a small sample.
+The gates show that routing, access rules and recovery behave as designed. They do not show how good a live model is. A local `qwen3:8b` completed [12 of 12 cases](link:retailops/blob/v0.4.0/evaluations/reports/2026-12-10-local/report.md) once, which is a small sample.
 
 A simpler single-agent version ran on the 16 cases that apply to it and passed them all. For these tasks, several agents gave no measurable advantage.
 
@@ -99,9 +99,9 @@ A simpler single-agent version ran on the 16 cases that apply to it and passed t
 
 ## Run it
 
-You need Docker. No API key is needed. The [quickstart](https://github.com/kefyusuf/retailops#quickstart) has the commands.
+You need Docker. No API key is needed. The [quickstart](link:retailops#quickstart) has the commands.
 
-*Last reviewed on 23 December 2026 against [v0.4.0](https://github.com/kefyusuf/retailops/releases/tag/v0.4.0).*
+*Last reviewed on 23 December 2026 against [v0.4.0](link:retailops/releases/tag/v0.4.0).*
 
 <style scoped>
 .shot { border: 1px solid var(--vp-c-divider); border-radius: 8px; height: auto; margin: 24px 0; }

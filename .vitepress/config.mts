@@ -1,10 +1,16 @@
 import { defineConfig } from 'vitepress'
+import links from '../links.json'
+import { linkNames, resolveDeep } from '../tools/lib/links.mjs'
 
 export default defineConfig({
   lang: 'en-US',
   title: 'Kef Yusuf',
   description:
     'Backend engineer building systems in Go, Python, Node.js and Laravel, with tests, observability and clear limits.',
+  srcExclude: ['tools/**', 'standards/**'],
+  // Pages write link:<name>; links.json holds the address. See tools/README.md.
+  markdown: { config: (md) => linkNames(md, links) },
+  transformPageData: (page) => ({ frontmatter: resolveDeep(page.frontmatter, links) }),
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
     ['meta', { property: 'og:type', content: 'website' }],
@@ -50,7 +56,7 @@ export default defineConfig({
         }
       ]
     },
-    socialLinks: [{ icon: 'github', link: 'https://github.com/kefyusuf' }],
+    socialLinks: [{ icon: 'github', link: links.github }],
     outline: { level: [2, 3] },
     footer: {
       message: 'Built with VitePress',
