@@ -1,5 +1,7 @@
 ---
 outline: [2, 3]
+title: go-rest-api case study
+description: A REST API in Go built through 15 reviewable layers, from a net/http skeleton to auth, caching, idempotency and an event outbox. Design and limits.
 ---
 
 # go-rest-api — Case Study

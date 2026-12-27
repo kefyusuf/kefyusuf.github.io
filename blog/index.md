@@ -1,3 +1,7 @@
+---
+description: Engineering notes by Kef Yusuf on how the projects on this site are designed, released and operated.
+---
+
 # Notes
 
 Engineering notes and build logs — how the projects on this site are actually designed, shipped and operated.

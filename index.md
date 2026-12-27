@@ -1,5 +1,7 @@
 ---
 layout: home
+title: Kef Yusuf, Backend Engineer
+titleTemplate: false
 
 hero:
   name: Kef Yusuf

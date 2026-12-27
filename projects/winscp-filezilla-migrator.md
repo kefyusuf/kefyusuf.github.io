@@ -1,5 +1,7 @@
 ---
 outline: [2, 3]
+title: winscp-filezilla-migrator case study
+description: A Go desktop app and CLI that move saved WinSCP sessions to FileZilla. How the import works, which binaries exist and what to watch for.
 ---
 
 # winscp-filezilla-migrator
