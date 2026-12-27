@@ -1,3 +1,7 @@
+---
+description: About Kef Yusuf, a backend engineer who works on API design, data consistency and delivery. Skills, working method and selected projects.
+---
+
 # About
 
 I'm a backend engineer focused on building systems that survive contact with production — not just demos that work on a laptop. My work centers on API design, data consistency and delivery: the parts of a system that decide whether it can be operated, debugged and extended months later.

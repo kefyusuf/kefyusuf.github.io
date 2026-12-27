@@ -1,3 +1,7 @@
+---
+description: Why every feature of a Go REST API landed on its own branch and pull request, and what a smoke test of the live demo found.
+---
+
 # Shipping an API in twelve reviewable layers
 
 *go-rest-api · design process · ~6 min read*

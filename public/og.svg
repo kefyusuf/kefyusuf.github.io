@@ -16,7 +16,7 @@
   <text x="96" y="270" font-family="'Segoe UI', system-ui, sans-serif" font-size="76" font-weight="700" fill="#f1f5f9">Kef Yusuf</text>
   <text x="96" y="330" font-family="'Segoe UI', system-ui, sans-serif" font-size="34" fill="#94a3b8">Backend Engineer</text>
   <rect x="96" y="366" width="180" height="5" rx="2.5" fill="url(#accent)"/>
-  <text x="96" y="430" font-family="'Segoe UI', system-ui, sans-serif" font-size="26" fill="#cbd5e1">Production-shaped systems in Go, Node.js and Laravel</text>
-  <text x="96" y="470" font-family="'Segoe UI', system-ui, sans-serif" font-size="26" fill="#cbd5e1">auth · observability · delivery pipelines</text>
+  <text x="96" y="430" font-family="'Segoe UI', system-ui, sans-serif" font-size="26" fill="#cbd5e1">Backend systems in Go, Python, Node.js and Laravel</text>
+  <text x="96" y="470" font-family="'Segoe UI', system-ui, sans-serif" font-size="26" fill="#cbd5e1">tests · observability · clear limits</text>
   <text x="1104" y="524" font-family="ui-monospace, monospace" font-size="20" fill="#64748b" text-anchor="end">kefyusuf.github.io</text>
 </svg>
