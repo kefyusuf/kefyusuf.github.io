@@ -1,3 +1,7 @@
+---
+description: About Kef Yusuf, a backend engineer who works on API design, data consistency and delivery. Skills, working method and selected projects.
+---
+
 # About
 
 I'm a backend engineer focused on building systems that survive contact with production — not just demos that work on a laptop. My work centers on API design, data consistency and delivery: the parts of a system that decide whether it can be operated, debugged and extended months later.
@@ -10,7 +14,7 @@ I develop projects in **reviewable layers**. Each layer lands on its own branch 
 
 | Area | Technologies |
 | --- | --- |
-| Backend | Go, Node.js (TypeScript), PHP / Laravel |
+| Backend | Go, Python (FastAPI), Node.js (TypeScript), PHP / Laravel |
 | Data | PostgreSQL, Redis, Kafka, RabbitMQ |
 | Auth & Security | JWT, sessions, bcrypt, rate limiting, idempotency keys |
 | Observability | Prometheus, slog structured logging, health probes |
@@ -19,10 +23,11 @@ I develop projects in **reviewable layers**. Each layer lands on its own branch 
 
 ## Selected work
 
-- **[go-rest-api](/projects/go-rest-api)** — a production-shaped Go REST API built through 12 learning layers, from a 200-line `net/http` skeleton to a hardened, observable, Kubernetes-deployed service.
-- **[local-websearch-mcp](/projects/local-websearch-mcp)** — an offline-first MCP server giving AI assistants keyless web search and clean content fetching, fully on-device.
-- **[llm-terminal](/projects/llm-terminal)** — a Textual TUI + CLI + REST API for discovering, scoring and downloading local LLM models across five registries, with hardware-aware scoring.
-- **[winscp-filezilla-migrator](/projects/winscp-filezilla-migrator)** — a pure-Go native desktop app (Gio) migrating WinSCP sessions to FileZilla, shipped as single binaries per platform.
+- **[RetailOps AI](/projects/retailops)** — an agent system for stock transfers between stores, with manager approval, duplicate-safe ERP writes and measured quality gates. A local demo with synthetic data.
+- **[go-rest-api](/projects/go-rest-api)** — a Go REST API built through 15 layers, from a 200-line `net/http` skeleton to a service with auth, caching, metrics and Kubernetes manifests.
+- **[search-memory-mcp](/projects/search-memory-mcp)** — an MCP server that gives AI assistants web search without an API key, plus a knowledge base and memory stored on the user's machine.
+- **[llm-terminal](/projects/llm-terminal)** — a Textual TUI + CLI + REST API for discovering, scoring and downloading local LLM models across five registries, with hardware-aware score estimates.
+- **[winscp-filezilla-migrator](/projects/winscp-filezilla-migrator)** — a native Go app (Gio) and CLI that migrate WinSCP sessions to FileZilla.
 - **Node.js event systems** — Kafka and RabbitMQ order-processing references covering producers, consumers, retries and dead-letter flows.
 - **Laravel platforms** — API-first applications with multi-tenancy, sharding strategies and health monitoring tooling.
 

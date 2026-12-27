@@ -1,6 +1,14 @@
+---
+description: Why every feature of a Go REST API landed on its own branch and pull request, and what a smoke test of the live demo found.
+---
+
 # Shipping an API in twelve reviewable layers
 
 *go-rest-api · design process · ~6 min read*
+
+::: info Update, December 2026
+This post describes the project in August 2026. The table in the repository now numbers the layers 0 to 14, and the public demo was removed in September 2026. The current state is in the [case study](/projects/go-rest-api).
+:::
 
 Most portfolio APIs are a snapshot. You clone the repo, see the finished result, and take the architecture on faith. What you cannot see is *why*: which decisions came first, what broke, what got reversed. The reasoning — the part that actually transfers to your next project — is invisible.
 
@@ -28,7 +36,7 @@ Condensing twelve layers into one paragraph each would be its own post; three ex
 
 ## The demo twist: how layer fourteen happened
 
-After twelve layers merged, the API went live on Render ([try it](https://go-rest-api-demo.onrender.com/swagger/index.html)) and I ran a smoke test against it — register, login, call `/me`, check the error contract.
+After twelve layers merged, the API went live on Render and I ran a smoke test against it — register, login, call `/me`, check the error contract.
 
 One result stood out:
 
@@ -46,4 +54,3 @@ Which is the real argument for this whole structure: layers make regressions *at
 
 - Repository: [github.com/kefyusuf/go-rest-api](https://github.com/kefyusuf/go-rest-api)
 - Case study: [/projects/go-rest-api](/projects/go-rest-api)
-- Live demo: [go-rest-api-demo.onrender.com](https://go-rest-api-demo.onrender.com/swagger/index.html)

@@ -1,10 +1,12 @@
 ---
 layout: home
+title: Kef Yusuf, Backend Engineer
+titleTemplate: false
 
 hero:
   name: Kef Yusuf
   text: Backend Engineer
-  tagline: I design and ship production-shaped APIs — Go, Node.js and Laravel systems with real auth, caching, observability and delivery pipelines.
+  tagline: I design and build backend systems in Go, Python, Node.js and Laravel, with tests, observability and clear limits.
   actions:
     - theme: brand
       text: View Projects
@@ -14,24 +16,24 @@ hero:
       link: https://github.com/kefyusuf
 
 features:
+  - icon: 🏬
+    title: Agents with Limits
+    details: An agent system that suggests stock transfers between stores. Code calculates the numbers, and a manager approves every write to the simulated ERP.
+    link: /projects/retailops
+    linkText: RetailOps AI case study
   - icon: 🐹
     title: Go Services
-    details: A production-shaped REST API built in 12 reviewable layers — JWT auth, Redis caching, rate limiting, idempotency, background jobs, event outbox and Kubernetes delivery.
+    details: A REST API built in 15 reviewable layers — JWT auth, Redis caching, rate limiting, idempotency, background jobs, an event outbox and Kubernetes manifests.
     link: /projects/go-rest-api
     linkText: go-rest-api case study
   - icon: 🤖
     title: AI & MCP Tooling
-    details: An offline-first MCP server with keyless web search, and a terminal workspace for scoring local LLM models across five registries.
-    link: /projects/local-websearch-mcp
+    details: An MCP server with keyless web search and local memory, and a terminal workspace for scoring local LLM models across five registries.
+    link: /projects/search-memory-mcp
     linkText: explore the tools
   - icon: 🖥️
     title: Native Desktop in Go
-    details: A pure-Go Gio desktop app — no Electron, no CGO — migrating WinSCP sessions to FileZilla as single binaries per platform.
+    details: A Go desktop app built with Gio instead of Electron. It moves saved WinSCP sessions to FileZilla.
     link: /projects/winscp-filezilla-migrator
     linkText: see how it works
-  - icon: 🔁
-    title: Layered by Design
-    details: Every project grows one layer at a time — each branch, pull request and design decision stays inspectable as an audit trail.
-    link: /projects/
-    linkText: all projects
 ---
