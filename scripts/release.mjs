@@ -79,7 +79,7 @@ const { values, positionals } = parseArgs({
 })
 const command = Object.hasOwn(commands, positionals[0] ?? '') ? commands[positionals[0]] : null
 if (!command) {
-  console.error('Usage: node tools/release.mjs stamp|previous|verify|record [--dist] [--commit] [--manifest] [--out]')
+  console.error('Usage: node scripts/release.mjs stamp|previous|verify|record [--dist] [--commit] [--manifest] [--out]')
   process.exit(1)
 }
 try {

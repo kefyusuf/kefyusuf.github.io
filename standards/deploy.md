@@ -82,7 +82,7 @@ rules:
 These rules decide how a change reaches the website. Code applies them; no model takes part when a
 deploy runs.
 
-`tools/test/standard.test.mjs` fails when a MUST rule names a check that does not exist, or when the
+`scripts/test/standard.test.mjs` fails when a MUST rule names a check that does not exist, or when the
 step behind a check is removed from the workflows. `release.policy.json` holds this site's own
 settings, such as the sites a link may point to and how long the live check waits.
 

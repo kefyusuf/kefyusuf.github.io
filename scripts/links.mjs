@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Change a link of the site. See tools/README.md.
+// Change a link of the site. See scripts/README.md.
 import { execFileSync } from 'node:child_process'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -8,11 +8,10 @@ import { readJson, readPages, walk } from './lib/files.mjs'
 import { probe } from './lib/probe.mjs'
 
 const usage = `Usage:
-  node tools/links.mjs list                    show every link name and its address
-  node tools/links.mjs set <name> <address>    check a new address and store it
-  node tools/links.mjs guard <name>            pass only if that one link is the whole change
-  node tools/links.mjs report <built site>     list outside links that do not answer (never fails)
-  node tools/links.mjs compare <old site> <new site>   list outside links that differ between two builds`
+  node scripts/links.mjs list                    show every link name and its address
+  node scripts/links.mjs set <name> <address>    check a new address and store it
+  node scripts/links.mjs guard <name>            pass only if that one link is the whole change
+  node scripts/links.mjs compare <old site> <new site>   list outside links that differ between two builds`
 
 export async function setLink({ root, name, address, probeAddress = probe, log = console.log }) {
   const file = join(root, 'links.json')
@@ -74,29 +73,12 @@ function compare(oldDist, newDist) {
   for (const line of plus) console.log(`+ ${line}`)
 }
 
-async function report(root, dist) {
-  const policy = readJson(join(root, 'release.policy.json'))
-  const addresses = new Set(outsideLinks(dist).map((line) => line.split(' ')[1].replace(/#.*$/, '')))
-  const queue = [...addresses].sort()
-  const missing = []
-  const worker = async () => {
-    for (let address = queue.shift(); address; address = queue.shift()) {
-      const result = await probe(address, { timeoutSeconds: policy.linkTimeoutSeconds, attempts: 2 })
-      if (result.state === 'bad') missing.push(`${address} ${result.reason}`)
-    }
-  }
-  await Promise.all(Array.from({ length: 6 }, worker))
-  console.log(`Outside links: ${addresses.size} checked, ${missing.length} not answering`)
-  for (const line of missing.sort()) console.log(process.env.GITHUB_ACTIONS ? `::warning title=Outside link::${line}` : `WARNING: ${line}`)
-}
-
 async function main([command, ...args]) {
   const root = process.cwd()
   if (command === 'list' && args.length === 0) {
     for (const [name, address] of Object.entries(readJson(join(root, 'links.json')))) console.log(`${name.padEnd(28)} ${address}`)
   } else if (command === 'set' && args.length === 2) await setLink({ root, name: args[0], address: args[1] })
   else if (command === 'guard' && args.length === 1) guard(root, args[0])
-  else if (command === 'report' && args.length === 1) await report(root, args[0])
   else if (command === 'compare' && args.length === 2) compare(...args)
   else throw new Error(usage)
 }

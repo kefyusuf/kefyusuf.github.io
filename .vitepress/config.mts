@@ -1,28 +1,42 @@
 import { defineConfig } from 'vitepress'
 import links from '../links.json'
-import { linkNames, resolveDeep } from '../tools/lib/links.mjs'
+import { linkNames, resolveDeep } from '../scripts/lib/links.mjs'
+
+const siteUrl = 'https://kefyusuf.github.io'
+
+// Matches the links VitePress generates and the sitemap: /, /projects/, /about.html
+const pageUrl = (page: string) =>
+  `${siteUrl}/${page.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '.html')}`
 
 export default defineConfig({
   lang: 'en-US',
   title: 'Kef Yusuf',
   description:
     'Backend engineer building systems in Go, Python, Node.js and Laravel, with tests, observability and clear limits.',
-  srcExclude: ['tools/**', 'standards/**'],
-  // Pages write link:<name>; links.json holds the address. See tools/README.md.
+  head: [['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }]],
+  srcExclude: ['README.md', 'scripts/**', 'standards/**'],
+  // Pages write link:<name>; links.json holds the address. See scripts/README.md.
   markdown: { config: (md) => linkNames(md, links) },
   transformPageData: (page) => ({ frontmatter: resolveDeep(page.frontmatter, links) }),
-  head: [
-    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
-    ['meta', { property: 'og:type', content: 'website' }],
-    ['meta', { property: 'og:title', content: 'Kef Yusuf — Backend Engineer' }],
-    ['meta', { property: 'og:description', content: 'Production-shaped Go, Node.js and Laravel systems with real auth, observability and delivery pipelines.' }],
-    ['meta', { property: 'og:url', content: 'https://kefyusuf.github.io/' }],
-    ['meta', { property: 'og:image', content: 'https://kefyusuf.github.io/og.png' }],
-    ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
-    ['meta', { name: 'twitter:title', content: 'Kef Yusuf — Backend Engineer' }],
-    ['meta', { name: 'twitter:description', content: 'Production-shaped Go, Node.js and Laravel systems with real auth, observability and delivery pipelines.' }],
-    ['meta', { name: 'twitter:image', content: 'https://kefyusuf.github.io/og.png' }]
-  ],
+  sitemap: { hostname: siteUrl },
+  transformHead({ page, title, description }) {
+    if (page === '404.md') return []
+    const url = pageUrl(page)
+    const type = page.startsWith('blog/') && !page.endsWith('index.md') ? 'article' : 'website'
+    return [
+      ['link', { rel: 'canonical', href: url }],
+      ['meta', { property: 'og:site_name', content: 'Kef Yusuf' }],
+      ['meta', { property: 'og:type', content: type }],
+      ['meta', { property: 'og:title', content: title }],
+      ['meta', { property: 'og:description', content: description }],
+      ['meta', { property: 'og:url', content: url }],
+      ['meta', { property: 'og:image', content: `${siteUrl}/og.png` }],
+      ['meta', { property: 'og:image:width', content: '1200' }],
+      ['meta', { property: 'og:image:height', content: '630' }],
+      ['meta', { property: 'og:image:alt', content: 'Kef Yusuf, Backend Engineer' }],
+      ['meta', { name: 'twitter:card', content: 'summary_large_image' }]
+    ]
+  },
   themeConfig: {
     nav: [
       { text: 'Home', link: '/' },

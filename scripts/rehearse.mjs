@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Plays a deploy against a web server on this machine, with the same code the real one uses.
-// Usage: node tools/rehearse.mjs <built old site> <built new site>
+// Usage: node scripts/rehearse.mjs <built old site> <built new site>
 import assert from 'node:assert/strict'
 import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { createServer } from 'node:http'

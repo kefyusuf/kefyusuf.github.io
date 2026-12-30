@@ -1,5 +1,7 @@
 ---
 outline: [2, 3]
+title: local-websearch-mcp (archived)
+description: The archived first version of an MCP server for web search without an API key. Development continues in search-memory-mcp.
 ---
 
 # local-websearch-mcp

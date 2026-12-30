@@ -1,4 +1,4 @@
-// Asks an address whether it is there. Same rules for a new link and for the link report.
+// Asks a new address whether it is there.
 
 /**
  * ok      the address answered normally

@@ -32,12 +32,12 @@ const checks = {
     }
   },
   'build-and-tests'() {
-    inOrder(job(publish, 'build'), 'npm test', 'npm ci', 'npm run build', 'upload-pages-artifact')
+    inOrder(job(publish, 'build'), 'npm test', 'npm ci', 'npm run build', 'npm run check\n', 'upload-pages-artifact')
     assert.match(job(publish, 'deploy'), /needs: build\n/)
     assert.doesNotMatch(read('.vitepress/config.mts'), /ignoreDeadLinks/)
     for (const text of Object.values(workflows)) assert.doesNotMatch(text, /continue-on-error/)
   },
-  'link-report': () => inOrder(job(publish, 'build'), 'npm run build', 'links.mjs report'),
+  'link-report': () => inOrder(job(publish, 'build'), 'npm run build', 'npm run check:links ||'),
   'main-only'() {
     for (const text of [job(deploy, 'publish'), job(change, 'change')]) assert.match(text, /if: github\.ref == 'refs\/heads\/main'/)
     for (const [name, text] of Object.entries(workflows)) {

@@ -54,12 +54,13 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - name: Check the address and store it
-        run: node tools/links.mjs set "$LINK" "$ADDRESS"
+        run: node scripts/links.mjs set "$LINK" "$ADDRESS"
       - run: npm test
       - run: npm ci
       - run: npm run build
+      - run: npm run check
       - name: Pass only if this one link is the whole change
-        run: node tools/links.mjs guard "$LINK"
+        run: node scripts/links.mjs guard "$LINK"
       - name: Save the change
         id: commit
         env:

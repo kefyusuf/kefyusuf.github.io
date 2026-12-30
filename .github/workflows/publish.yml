@@ -40,19 +40,20 @@ jobs:
       - run: npm test
       - run: npm ci
       - run: npm run build
+      - run: npm run check
       - name: Choose the version to go back to
         id: previous
         env:
           COMMIT: ${{ inputs.commit }}
         run: |
-          commit="$(node tools/release.mjs previous --commit "$COMMIT")"
+          commit="$(node scripts/release.mjs previous --commit "$COMMIT")"
           echo "commit=$commit" >> "$GITHUB_OUTPUT"
       - name: Mark the build with its commit
         env:
           COMMIT: ${{ inputs.commit }}
-        run: node tools/release.mjs stamp --dist .vitepress/dist --commit "$COMMIT" --manifest manifest.json
+        run: node scripts/release.mjs stamp --dist .vitepress/dist --commit "$COMMIT" --manifest manifest.json
       - name: Report outside links that do not answer
-        run: node tools/links.mjs report .vitepress/dist
+        run: npm run check:links || echo "::warning title=Outside links::Some links to other sites do not answer. See the log."
       - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
         with:
@@ -92,7 +93,7 @@ jobs:
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: manifest
-      - run: node tools/release.mjs verify --manifest manifest.json
+      - run: node scripts/release.mjs verify --manifest manifest.json
       - name: Drill
         if: inputs.drill
         run: |
@@ -131,7 +132,7 @@ jobs:
           npm run build
       - env:
           COMMIT: ${{ needs.build.outputs.previous }}
-        run: node tools/release.mjs stamp --dist previous/.vitepress/dist --commit "$COMMIT" --manifest manifest.json
+        run: node scripts/release.mjs stamp --dist previous/.vitepress/dist --commit "$COMMIT" --manifest manifest.json
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
         with:
           name: github-pages-previous
@@ -140,7 +141,7 @@ jobs:
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5
         with:
           artifact_name: github-pages-previous
-      - run: node tools/release.mjs verify --manifest manifest.json
+      - run: node scripts/release.mjs verify --manifest manifest.json
 
   record:
     needs: [build, deploy, verify, rollback]
@@ -165,7 +166,7 @@ jobs:
           COMMIT: ${{ inputs.commit }}
           PREVIOUS: ${{ needs.build.outputs.previous }}
           CHANGE: ${{ inputs.change }}
-        run: node tools/release.mjs record --out release-record.json
+        run: node scripts/release.mjs record --out release-record.json
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:

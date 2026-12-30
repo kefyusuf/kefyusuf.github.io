@@ -1,3 +1,7 @@
+---
+description: 'The first release of a Go REST API: a tag-driven pipeline, an image on GHCR and a free demo host, as it worked in August 2026.'
+---
+
 # From tag to traffic: releasing v1.0.0 and hosting the demo
 
 *go-rest-api · release engineering · ~5 min read*

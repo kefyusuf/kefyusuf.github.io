@@ -1,3 +1,7 @@
+---
+description: 'Projects by Kef Yusuf: an agent system for retail stock, a REST API in Go, an MCP server for search and memory, and desktop and terminal tools.'
+---
+
 # Projects
 
 A selection of repositories that show how I build — each one developed layer by layer or shipped as a complete tool, with design decisions kept inspectable in branch and PR history.

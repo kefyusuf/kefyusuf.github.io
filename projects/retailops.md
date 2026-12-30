@@ -86,6 +86,8 @@ Records: [ranking](link:retailops/blob/v0.4.0/planning/evidence-issue41-citation
 | Automated tests | [175 deterministic, 92 with a real PostgreSQL, 96 web unit, 9 in a browser](link:retailops/blob/v0.4.0/planning/evidence-issue92-release-2026-12-23.md) |
 | Threats mapped to tests | [12](link:retailops/blob/v0.4.0/docs/security/THREAT-TEST-MAP.md) |
 
+The current release, v0.4.1, fixes only how the containers restart. The application code is the same, so the measurements were not repeated.
+
 The gates show that routing, access rules and recovery behave as designed. They do not show how good a live model is. A local `qwen3:8b` completed [12 of 12 cases](link:retailops/blob/v0.4.0/evaluations/reports/2026-12-10-local/report.md) once, which is a small sample.
 
 A simpler single-agent version ran on the 16 cases that apply to it and passed them all. For these tasks, several agents gave no measurable advantage.
@@ -101,7 +103,7 @@ A simpler single-agent version ran on the 16 cases that apply to it and passed t
 
 You need Docker. No API key is needed. The [quickstart](link:retailops#quickstart) has the commands.
 
-*Last reviewed on 23 December 2026 against [v0.4.0](link:retailops/releases/tag/v0.4.0).*
+*Last reviewed on 28 December 2026 against [v0.4.1](link:retailops/releases/tag/v0.4.1).*
 
 <style scoped>
 .shot { border: 1px solid var(--vp-c-divider); border-radius: 8px; height: auto; margin: 24px 0; }

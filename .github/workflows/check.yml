@@ -4,6 +4,7 @@ name: check
 on:
   push:
     branches-ignore: [main]
+  pull_request:
 
 permissions:
   contents: read
@@ -14,6 +15,8 @@ concurrency:
 
 jobs:
   check:
+    # A pull request from this repository was already checked by its push.
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.fork
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -28,7 +31,7 @@ jobs:
       - run: npm test
       - run: npm ci
       - run: npm run build
-      - run: node tools/links.mjs report .vitepress/dist
+      - run: npm run check
       - name: Build main for comparison
         run: |
           git worktree add --detach previous origin/main
@@ -36,6 +39,6 @@ jobs:
           npm ci
           npm run build
       - name: Show which outside links differ from main
-        run: node tools/links.mjs compare previous/.vitepress/dist .vitepress/dist
+        run: node scripts/links.mjs compare previous/.vitepress/dist .vitepress/dist
       - name: Rehearse a good deploy, a refused address and a broken deploy
-        run: node tools/rehearse.mjs previous/.vitepress/dist .vitepress/dist
+        run: node scripts/rehearse.mjs previous/.vitepress/dist .vitepress/dist

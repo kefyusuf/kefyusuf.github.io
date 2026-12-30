@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync } from 'node:fs'
 import { join, relative, sep } from 'node:path'
 
-const SKIP = new Set(['node_modules', '.git', 'dist', 'cache', 'tools', 'standards', 'public', 'previous'])
+const SKIP = new Set(['node_modules', '.git', 'dist', 'cache', 'scripts', 'standards', 'public', 'previous'])
 
 export const readJson = (file) => JSON.parse(readFileSync(file, 'utf8'))
 

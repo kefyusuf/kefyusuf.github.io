@@ -1,5 +1,7 @@
 ---
 outline: [2, 3]
+title: llm-terminal case study
+description: A terminal workspace in Python that searches five model registries and estimates which local LLMs fit the user's hardware.
 ---
 
 # llm-terminal — AI Model Explorer
