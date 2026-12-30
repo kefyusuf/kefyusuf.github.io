@@ -1,4 +1,6 @@
 import { defineConfig } from 'vitepress'
+import links from '../links.json'
+import { linkNames, resolveDeep } from '../scripts/lib/links.mjs'
 
 const siteUrl = 'https://kefyusuf.github.io'
 
@@ -12,7 +14,10 @@ export default defineConfig({
   description:
     'Backend engineer building systems in Go, Python, Node.js and Laravel, with tests, observability and clear limits.',
   head: [['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }]],
-  srcExclude: ['README.md'],
+  srcExclude: ['README.md', 'scripts/**', 'standards/**'],
+  // Pages write link:<name>; links.json holds the address. See scripts/README.md.
+  markdown: { config: (md) => linkNames(md, links) },
+  transformPageData: (page) => ({ frontmatter: resolveDeep(page.frontmatter, links) }),
   sitemap: { hostname: siteUrl },
   transformHead({ page, title, description }) {
     if (page === '404.md') return []
@@ -65,7 +70,7 @@ export default defineConfig({
         }
       ]
     },
-    socialLinks: [{ icon: 'github', link: 'https://github.com/kefyusuf' }],
+    socialLinks: [{ icon: 'github', link: links.github }],
     outline: { level: [2, 3] },
     footer: {
       message: 'Built with VitePress',

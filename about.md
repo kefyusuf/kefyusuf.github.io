@@ -35,4 +35,4 @@ Some client and commercial work is private; the public repositories are where th
 
 ## Find me
 
-- GitHub: [github.com/kefyusuf](https://github.com/kefyusuf)
+- GitHub: [](link:github)

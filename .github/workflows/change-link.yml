@@ -1,0 +1,106 @@
+# Actions > change link > Run workflow. No prompt and no model: a name, an address, a button.
+name: change link
+
+on:
+  workflow_dispatch:
+    inputs:
+      link:
+        description: Which link
+        required: true
+        type: choice
+        options: # the names in links.json, kept equal by a test
+          - github
+          - go-rest-api
+          - llm-terminal
+          - local-websearch-mcp
+          - retailops
+          - search-memory-mcp
+          - search-memory-mcp-npm
+          - software-patterns-playbook
+          - tdd-project
+          - tdd-project-docs
+          - winscp-filezilla-migrator
+      address:
+        description: The new address, starting with https://
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  change:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    outputs:
+      commit: ${{ steps.commit.outputs.commit }}
+    env:
+      LINK: ${{ inputs.link }}
+      ADDRESS: ${{ inputs.address }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: main
+          persist-credentials: false # packages installed below never see the push token
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Check the address and store it
+        run: node scripts/links.mjs set "$LINK" "$ADDRESS"
+      - run: npm test
+      - run: npm ci
+      - run: npm run build
+      - run: npm run check
+      - name: Pass only if this one link is the whole change
+        run: node scripts/links.mjs guard "$LINK"
+      - name: Save the change
+        id: commit
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "content: point the $LINK link to a new address" -- links.json
+          git push "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY" HEAD:main
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  publish:
+    needs: change
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/publish.yml
+    with:
+      commit: ${{ needs.change.outputs.commit }}
+      change: ${{ inputs.link }} -> ${{ inputs.address }}
+
+  # The live site is back on the old version, so the saved change has to go too. Otherwise the
+  # next deploy would publish it again.
+  undo:
+    needs: [change, publish]
+    if: always() && needs.change.result == 'success' && needs.publish.result != 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: main
+          fetch-depth: 0
+      - env:
+          COMMIT: ${{ needs.change.outputs.commit }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git revert --no-edit "$COMMIT"
+          git push origin HEAD:main

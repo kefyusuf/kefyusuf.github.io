@@ -13,7 +13,7 @@ hero:
       link: /projects/
     - theme: alt
       text: GitHub
-      link: https://github.com/kefyusuf
+      link: link:github
 
 features:
   - icon: 🏬

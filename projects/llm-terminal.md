@@ -10,7 +10,7 @@ description: A terminal workspace in Python that searches five model registries 
 ![UI](https://img.shields.io/badge/TUI-Textual-4B8BBE)
 ![Tests](https://img.shields.io/badge/tests-1040-brightgreen)
 
-**Repository:** [github.com/kefyusuf/llm-terminal](https://github.com/kefyusuf/llm-terminal)
+**Repository:** [](link:llm-terminal)
 
 A terminal-first workspace for people who run local LLMs. **AI Model Explorer** answers three practical questions in one place: which models are worth trying, which will actually fit your hardware, and how to download or compare them — without bouncing between five different tools.
 
@@ -41,7 +41,7 @@ A chat query weights speed at 0.35; a reasoning query weights quality at 0.55. *
 
 ## Engineering practices
 
-- **1,040 tests** and 82% branch coverage, [measured in December 2026](https://github.com/kefyusuf/llm-terminal#readme); `scripts/dev.py verify` runs pytest + import smoke + ruff in order, `smoke` checks CLI, API server, TUI startup and download service offline.
+- **1,040 tests** and 82% branch coverage, [measured in December 2026](link:llm-terminal#readme); `scripts/dev.py verify` runs pytest + import smoke + ruff in order, `smoke` checks CLI, API server, TUI startup and download service offline.
 - **Committed lock files for Windows and Linux** — bootstrap installs from them. macOS resolves its dependencies at install time. Python 3.10–3.14 is supported.
 - Pydantic-settings configuration, modular package layout (screens, widgets, providers, downloads, scoring).
 
@@ -63,4 +63,4 @@ ai-model-explorer-cli plan "llama-3-8b"    # hardware requirements analysis
 
 There is no packaged release yet; run it from source.
 
-*Last reviewed on 23 December 2026 against commit [`9b1c530`](https://github.com/kefyusuf/llm-terminal/tree/9b1c530).*
+*Last reviewed on 23 December 2026 against commit [`9b1c530`](link:llm-terminal/tree/9b1c530).*

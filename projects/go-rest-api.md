@@ -6,11 +6,11 @@ description: A REST API in Go built through 15 reviewable layers, from a net/htt
 
 # go-rest-api — Case Study
 
-[![CI](https://github.com/kefyusuf/go-rest-api/actions/workflows/ci.yml/badge.svg)](https://github.com/kefyusuf/go-rest-api/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/kefyusuf/go-rest-api)](https://github.com/kefyusuf/go-rest-api/releases/latest)
+[![CI](https://github.com/kefyusuf/go-rest-api/actions/workflows/ci.yml/badge.svg)](link:go-rest-api/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/kefyusuf/go-rest-api)](link:go-rest-api/releases/latest)
 ![Go](https://img.shields.io/badge/Go-1.26-00ADD8?logo=go&logoColor=white)
 
-**Repository:** [github.com/kefyusuf/go-rest-api](https://github.com/kefyusuf/go-rest-api) · **Stack:** Go · PostgreSQL · Redis · Kafka · Kubernetes
+**Repository:** [](link:go-rest-api) · **Stack:** Go · PostgreSQL · Redis · Kafka · Kubernetes
 
 A REST API built **incrementally through 15 layers** (0 to 14). The repository starts as a ~200-line `net/http` skeleton and grows, layer by layer, into a backend with JWT auth, Redis caching, rate limiting, idempotency keys, background jobs, an event outbox, Prometheus metrics, CI/CD and Kubernetes manifests.
 
@@ -74,7 +74,7 @@ An `Idempotency-Key` middleware records responses per key (memory or Redis, 24h 
 
 A job manager runs registered workers with retries; exhausted jobs land in a dead-letter list for inspection.
 
-Domain events go through an outbox table in PostgreSQL and are deleted only after they are published, so delivery is at-least-once. It is **not** a transactional outbox: the event is written after the user row commits, and a crash between the two loses the event. [ADR-0003](https://github.com/kefyusuf/go-rest-api/blob/main/docs/adr/0003-idempotency-and-outbox-position.md) records this gap and the fix.
+Domain events go through an outbox table in PostgreSQL and are deleted only after they are published, so delivery is at-least-once. It is **not** a transactional outbox: the event is written after the user row commits, and a crash between the two loses the event. [ADR-0003](link:go-rest-api/blob/main/docs/adr/0003-idempotency-and-outbox-position.md) records this gap and the fix.
 
 ## Operations & delivery
 
@@ -113,9 +113,9 @@ docker pull ghcr.io/kefyusuf/go-rest-api/api:latest
 
 ## Explore further
 
-- **Repository:** [github.com/kefyusuf/go-rest-api](https://github.com/kefyusuf/go-rest-api)
-- **Layer branches:** browse [`layer/*`](https://github.com/kefyusuf/go-rest-api/branches/all) to read any stage in isolation
-- **Pull requests:** the [layer table](https://github.com/kefyusuf/go-rest-api#learning-layers) links each layer to its diff
-- **Decisions:** [token revocation, cache failures and the outbox](https://github.com/kefyusuf/go-rest-api/tree/main/docs/adr)
+- **Repository:** [](link:go-rest-api)
+- **Layer branches:** browse [`layer/*`](link:go-rest-api/branches/all) to read any stage in isolation
+- **Pull requests:** the [layer table](link:go-rest-api#learning-layers) links each layer to its diff
+- **Decisions:** [token revocation, cache failures and the outbox](link:go-rest-api/tree/main/docs/adr)
 
-*Last reviewed on 23 December 2026 against commit [`76a4f10`](https://github.com/kefyusuf/go-rest-api/tree/76a4f10).*
+*Last reviewed on 23 December 2026 against commit [`76a4f10`](link:go-rest-api/tree/76a4f10).*

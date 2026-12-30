@@ -1,0 +1,9 @@
+{
+  "standard": "delivery/deploy",
+  "version": "1.0.0",
+  "site": "https://kefyusuf.github.io/",
+  "allowedLinkHosts": ["github.com", "www.npmjs.com", "kefyusuf.github.io"],
+  "linkTimeoutSeconds": 15,
+  "liveCheckTimeoutSeconds": 900,
+  "liveCheckIntervalSeconds": 15
+}

@@ -10,7 +10,7 @@ description: A Go desktop app and CLI that move saved WinSCP sessions to FileZil
 ![GUI](https://img.shields.io/badge/GUI-Gio-00ADD8)
 ![Platforms](https://img.shields.io/badge/platforms-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey)
 
-**Repository:** [github.com/kefyusuf/winscp-filezilla-migrator](https://github.com/kefyusuf/winscp-filezilla-migrator)
+**Repository:** [](link:winscp-filezilla-migrator)
 
 A cross-platform **desktop application** that migrates saved FTP/SFTP server configurations from WinSCP to FileZilla. Pick your `WinSCP.ini`, preview the servers, export to FileZilla's format — through a native GUI, a headless CLI, or an optional web interface. Three frontends, one Go core.
 
@@ -67,10 +67,10 @@ winscp-filezilla-migrator-cli list --in "%APPDATA%\WinSCP.ini"
 | Linux | amd64 | amd64, arm64 |
 | macOS | build from source | amd64 |
 
-Prebuilt binaries are on the [releases page](https://github.com/kefyusuf/winscp-filezilla-migrator/releases). To build the GUI from source, run `go build .`.
+Prebuilt binaries are on the [releases page](link:winscp-filezilla-migrator/releases). To build the GUI from source, run `go build .`.
 
 ::: warning
 The export contains your passwords as base64, which is not encryption. Delete the file after you import it.
 :::
 
-*Last reviewed on 23 December 2026 against commit [`0e1812e`](https://github.com/kefyusuf/winscp-filezilla-migrator/tree/0e1812e) and release v1.0.0.*
+*Last reviewed on 23 December 2026 against commit [`0e1812e`](link:winscp-filezilla-migrator/tree/0e1812e) and release v1.0.0.*
